@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Hash Laboratory</h2>
+    <p class="lead">Explore how hashing and salting work to protect passwords.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 attack-card hash">
+      <h4 class="mb-4">Hash Generator</h4>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password</label>
+          <input name="password" class="form-control" value="mypassword" placeholder="e.g., mypassword">
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Salt (optional)</label>
+          <input name="salt" class="form-control" placeholder="leave empty for demo salt">
+          <div class="form-text">Adding salt creates unique hashes even for identical passwords</div>
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1">Generate Hashes</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#howModalHash">
+            How It Works
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="example-box mt-4">
+      <div class="example-title">Example Inputs to Try</div>
+      <div class="example-item text-success">
+        <strong>Will Show Hashing:</strong> Any password (e.g., "mypassword", "test123")
+      </div>
+      <div class="example-item text-info">
+        <strong>With Salt:</strong> Try the same password with different salts to see how the hash changes
+      </div>
+      <div class="example-item text-danger">
+        <strong>Limitation:</strong> This is a demonstration of hashing, not cracking
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Hash Results</h5>
+      
+      {% if result %}
+        <div class="mb-3">
+          <strong>Password:</strong> {{ result.password }}
+        </div>
+        
+        <div class="mb-3">
+          <strong>Salt:</strong> {{ result.salt }}
+        </div>
+        
+        <div class="mb-4">
+          <strong>Unsalted SHA-256:</strong> 
+          <div class="font-monospace small text-break mt-1">{{ result.unsalted }}</div>
+        </div>
+        
+        <div>
+          <strong>Salted SHA-256:</strong> 
+          <div class="font-monospace small text-break mt-1">{{ result.salted }}</div>
+        </div>
+        
+        <div class="mt-4 p-3 bg-light rounded">
+          <h6>What This Demonstrates</h6>
+          <p class="small mb-0">
+            Hashing converts passwords to fixed-length strings. Salting adds random data before hashing,
+            preventing rainbow table attacks and ensuring identical passwords have different hashes.
+          </p>
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <div class="text-muted mb-3">Generate hashes to see the results</div>
+          <div class="text-info">Default values are provided for quick testing</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Successful Hashing Examples</h5>
+      <p class="small text-muted">These examples show how hashing works with different inputs:</p>
+      
+      <div class="mt-3">
+        <div class="d-flex mb-2">
+          <span class="badge bg-success me-2">Pass</span>
+          <span>Same password → Same unsalted hash</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-success me-2">Pass</span>
+          <span>Same password + different salt → Different salted hashes</span>
+        </div>
+        <div class="d-flex">
+          <span class="badge bg-success me-2">Pass</span>
+          <span>Different passwords → Different hashes (even with same salt)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Hashing Limitations</h5>
+      <p class="small text-muted">What hashing doesn't solve:</p>
+      
+      <div class="mt-3">
+        <div class="d-flex mb-2">
+          <span class="badge bg-danger me-2">Limit</span>
+          <span>Weak passwords are still vulnerable to dictionary attacks</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-danger me-2">Limit</span>
+          <span>Hashing doesn't protect against phishing or keyloggers</span>
+        </div>
+        <div class="d-flex">
+          <span class="badge bg-warning me-2">Note</span>
+          <span>Modern systems use specialized hashing algorithms (bcrypt, Argon2)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How it works modal -->
+<div class="modal fade" id="howModalHash" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">How Hashing & Salting Works</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>Hash functions convert input to fixed-size output (hash)</li>
+          <li>The same input always produces the same hash</li>
+          <li>Salting adds random data before hashing to prevent rainbow table attacks</li>
+          <li>Properly salted hashes ensure identical passwords have different hashes</li>
+        </ol>
+        <div class="alert alert-info mt-3">
+          <strong>Best practice:</strong> Always use unique salts for each password and modern,
+          slow hashing algorithms like bcrypt or Argon2 for password storage.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

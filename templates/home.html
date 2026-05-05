@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5 mb-5" style="background: linear-gradient(180deg, #f8fafc, #e2e8f0); border-radius:12px;">
+  <h1 class="fw-bold mb-3" style="color:#2563eb;">Welcome To Security Analysis Through Optimized Password Cracking Techniques</h1>
+  <p class="lead mb-4" style="color:#64748b;">Interactive, educational demonstrations of password security concepts.</p>
+  <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+    <a class="btn btn-lg btn-outline-primary" href="/about">Learn More</a>
+    <a class="btn btn-lg btn-primary" href="/prediction">View Techniques</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 h-100">
+      <h5>Learn by Doing</h5>
+      <p class="text-muted">Experience different password attack techniques through interactive simulations.</p>
+      <ul class="mt-3">
+        <li>Brute Force attacks</li>
+        <li>Dictionary attacks</li>
+        <li>Adaptive approaches</li>
+        <li>Hash cracking</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4 h-100">
+      <h5>Safe & Educational</h5>
+      <p class="text-muted">All demonstrations are intentionally limited and run locally for educational purposes only.</p>
+      <div class="mt-3">
+        <div class="d-flex align-items-center mb-2">
+          <span class="badge bg-success me-2">Safe</span>
+          <span>No real systems are targeted</span>
+        </div>
+        <div class="d-flex align-items-center mb-2">
+          <span class="badge bg-info me-2">Educational</span>
+          <span>Learn security concepts</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <span class="badge bg-warning me-2">Limited</span>
+          <span>Small search spaces for demonstration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

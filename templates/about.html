@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3>About Password Cracker</h3>
+      <p class="text-muted">This project demonstrates common password cracking strategies in a playful, educational interface. Use it to teach concepts like brute-force, dictionary attacks, salting & hashing, and rainbow tables.</p>
+      
+      <h5 class="mt-4">How to use</h5>
+      <ol>
+        <li>Go to the Techniques page</li>
+        <li>Select an attack method</li>
+        <li>Read the explanation of how it works</li>
+        <li>Enter a demo password and run the simulation</li>
+        <li>Review the results and educational insights</li>
+      </ol>
+      
+      <div class="alert alert-info mt-4">
+        <strong>Note:</strong> These demonstrations use extremely limited search spaces and are for educational purposes only.
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 h-100">
+      <h5>Safety Information</h5>
+      <p class="text-muted">This educational tool is designed with safety in mind:</p>
+      <ul class="mt-3">
+        <li>All attacks run against local demo data</li>
+        <li>Extremely limited search spaces</li>
+        <li>No external systems are accessed</li>
+        <li>Designed for learning purposes only</li>
+      </ul>
+      <div class="mt-4">
+        <a href="/disclaimer" class="btn btn-outline-primary w-100">View Full Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

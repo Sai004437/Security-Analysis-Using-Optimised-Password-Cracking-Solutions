@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Password Attack Techniques</h2>
+    <p class="lead">Explore different password cracking methods through interactive demonstrations.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100 attack-card brute">
+      <div class="card-body">
+        <h5 class="card-title">Brute Force</h5>
+        <p class="card-text small text-muted">Try all possible combinations of characters</p>
+        <div class="mt-3">
+          <span class="badge bg-info">Comprehensive</span>
+          <span class="badge bg-warning">Time-consuming</span>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="/brute" class="btn btn-outline-primary w-100">Try It</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card h-100 attack-card dictionary">
+      <div class="card-body">
+        <h5 class="card-title">Dictionary</h5>
+        <p class="card-text small text-muted">Use common words and passwords</p>
+        <div class="mt-3">
+          <span class="badge bg-success">Efficient</span>
+          <span class="badge bg-danger">Predictable</span>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="/dictionary" class="btn btn-outline-primary w-100">Try It</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card h-100 attack-card adaptive">
+      <div class="card-body">
+        <h5 class="card-title">Adaptive</h5>
+        <p class="card-text small text-muted">Combine multiple strategies</p>
+        <div class="mt-3">
+          <span class="badge bg-primary">Smart</span>
+          <span class="badge bg-info">Hybrid</span>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="/adaptive" class="btn btn-outline-primary w-100">Try It</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6 mt-4">
+    <div class="card h-100 attack-card hash">
+      <div class="card-body">
+        <h5 class="card-title">HashLab</h5>
+        <p class="card-text small text-muted">Understand hashing and salting</p>
+        <div class="mt-3">
+          <span class="badge bg-dark">Technical</span>
+          <span class="badge bg-success">Defensive</span>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="/hashlab" class="btn btn-outline-primary w-100">Try It</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6 mt-4">
+    <div class="card h-100 attack-card rainbow">
+      <div class="card-body">
+        <h5 class="card-title">Rainbow Table</h5>
+        <p class="card-text small text-muted">Precomputed hash reversal</p>
+        <div class="mt-3">
+          <span class="badge bg-purple">Precomputed</span>
+          <span class="badge bg-warning">Storage-heavy</span>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="/rainbow" class="btn btn-outline-primary w-100">Try It</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-12">
+    <div class="card bg-light">
+      <div class="card-body">
+        <h5>Educational Purpose</h5>
+        <p class="mb-0">
+          These demonstrations are simplified for educational purposes. Real-world attacks use more sophisticated
+          techniques and much larger resources. Always use strong, unique passwords and enable two-factor authentication
+          where available.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

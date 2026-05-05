@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Dictionary Attack</h2>
+    <p class="lead">Try common passwords from a pre-compiled list instead of random combinations.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 attack-card dictionary">
+      <h4 class="mb-4">Try Dictionary Attack</h4>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Target Password</label>
+          <input name="password" class="form-control" value="Password123!" placeholder="e.g., Password123!">
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Dictionary Words</label>
+          <textarea name="dictlist" class="form-control" rows="6" placeholder="Enter one word per line">password
+123456
+letmein
+Password123!
+admin
+qwerty
+test</textarea>
+          <div class="form-text">Common passwords to try (one per line)</div>
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1">Run Attack</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#howModalDict">
+            How It Works
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="example-box mt-4">
+      <div class="example-title">Example Passwords to Try</div>
+      <div class="example-item text-success">
+        <strong>Will Succeed:</strong> "Password123!", "admin", "123456" (if in your dictionary)
+      </div>
+      <div class="example-item text-danger">
+        <strong>Will Fail:</strong> "xJ8$qaL3", "unique-password" (not in common dictionaries)
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Attack Results</h5>
+      
+      {% if result %}
+        <div class="d-flex justify-content-between mb-3">
+          <div><strong>Attempts:</strong> {{ result.attempts }}</div>
+          <div><strong>Time:</strong> {{ result.elapsed }}s</div>
+        </div>
+        
+        {% if result.found %}
+          <div class="alert alert-success">
+            <h6 class="alert-heading">Success!</h6>
+            Password found: <strong>{{ result.password }}</strong>
+          </div>
+          <script>confetti();</script>
+        {% else %}
+          <div class="alert alert-danger">
+            <h6 class="alert-heading">Not Found</h6>
+            The password was not found in the dictionary.
+          </div>
+        {% endif %}
+        
+        <div class="mt-4">
+          <h6>What This Means</h6>
+          <p class="small text-muted">
+            {% if result.found %}
+              Common passwords are vulnerable to dictionary attacks.
+              Avoid using predictable passwords that appear in wordlists.
+            {% else %}
+              Unique passwords not found in common dictionaries provide better security.
+              However, advanced attackers use larger dictionaries with variations.
+            {% endif %}
+          </p>
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <div class="text-muted mb-3">Submit the form to run the simulation</div>
+          <div class="text-info">Default dictionary values are provided</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- How it works modal -->
+<div class="modal fade" id="howModalDict" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">How Dictionary Attacks Work</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>Compile a list of common passwords and words</li>
+          <li>Systematically try each entry against the target</li>
+          <li>Often includes common substitutions (e.g., p@ssw0rd)</li>
+          <li>Much faster than brute force for weak passwords</li>
+        </ol>
+        <div class="alert alert-info mt-3">
+          <strong>Real-world context:</strong> Attackers use dictionaries with millions of entries including leaked passwords from data breaches.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

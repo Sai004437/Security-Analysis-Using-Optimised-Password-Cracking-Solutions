@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Adaptive Attack</h2>
+    <p class="lead">Combines multiple techniques: tries dictionary first, then short brute-force patterns.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 attack-card adaptive">
+      <h4 class="mb-4">Try Adaptive Attack</h4>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Target Password</label>
+          <input name="password" class="form-control" value="Pass1" placeholder="e.g., Pass1">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Dictionary Words</label>
+          <textarea name="dictlist" class="form-control" rows="4" placeholder="Enter one word per line">1234
+qwerty
+test
+Pass1</textarea>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Character Set (for brute force stage)</label>
+          <input name="charset" class="form-control" value="abc123" placeholder="e.g., abc123">
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1">Run Attack</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#howModalAdaptive">
+            How It Works
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="example-box mt-4">
+      <div class="example-title">Example Passwords to Try</div>
+      <div class="example-item text-success">
+        <strong>Will Succeed (Dictionary):</strong> "Pass1", "test" (if in your dictionary)
+      </div>
+      <div class="example-item text-success">
+        <strong>Will Succeed (Brute Force):</strong> "a", "1", "ab" (short, within charset)
+      </div>
+      <div class="example-item text-danger">
+        <strong>Will Fail:</strong> "longpassword", "complex#123" (too long or complex)
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Attack Results</h5>
+      
+      {% if result %}
+        <div class="d-flex justify-content-between mb-3">
+          <div><strong>Attempts:</strong> {{ result.attempts }}</div>
+          <div><strong>Time:</strong> {{ result.elapsed }}s</div>
+        </div>
+        
+        <div class="mb-3">
+          <strong>Stage:</strong> 
+          <span class="badge 
+            {% if result.stage == 'dictionary' %}bg-warning
+            {% elif result.stage == 'bruteforce' %}bg-info
+            {% else %}bg-secondary{% endif %}">
+            {{ result.stage }}
+          </span>
+        </div>
+        
+        {% if result.found %}
+          <div class="alert alert-success">
+            <h6 class="alert-heading">Success!</h6>
+            Password found: <strong>{{ result.password }}</strong>
+          </div>
+          <script>confetti();</script>
+        {% else %}
+          <div class="alert alert-danger">
+            <h6 class="alert-heading">Not Found</h6>
+            The password was not found using adaptive techniques.
+          </div>
+        {% endif %}
+        
+        <div class="mt-4">
+          <h6>What This Means</h6>
+          <p class="small text-muted">
+            Adaptive attacks combine efficiency (dictionary) with comprehensiveness (brute force).
+            They demonstrate why password policies should require both length and unpredictability.
+          </p>
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <div class="text-muted mb-3">Submit the form to run the simulation</div>
+          <div class="text-info">Default values are provided for quick testing</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- How it works modal -->
+<div class="modal fade" id="howModalAdaptive" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">How Adaptive Attacks Work</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>Start with dictionary attacks (fast and efficient)</li>
+          <li>If dictionary fails, switch to targeted brute force</li>
+          <li>Use knowledge about password policies and patterns</li>
+          <li>Prioritize likely patterns based on human behavior</li>
+        </ol>
+        <div class="alert alert-info mt-3">
+          <strong>Real-world context:</strong> Advanced attackers use machine learning to optimize attack strategies based on password patterns from breaches.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

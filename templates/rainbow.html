@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Rainbow Table Attack</h2>
+    <p class="lead">Understand how precomputed hash tables can reverse hashes back to passwords.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 attack-card rainbow">
+      <h4 class="mb-4">Rainbow Table Lookup</h4>
+      <form method="post">
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Hash (SHA-256)</label>
+          <input name="hash" class="form-control" value="5e884898da28047151d0e56f8dc6292773603d0d6aabbdd5a0f4f5c5b1f0a8e6" placeholder="Paste a demo hash">
+          <div class="form-text">Our demo table contains only a few common password hashes</div>
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1">Lookup Hash</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#howModalRainbow">
+            How It Works
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="example-box mt-4">
+      <div class="example-title">Example Hashes to Try</div>
+      <div class="example-item text-success">
+        <strong>Will Succeed:</strong> "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd5a0f4f5c5b1f0a8e6" (password)
+      </div>
+      <div class="example-item text-success">
+        <strong>Will Succeed:</strong> "3c363836cf4e16666669a25da280a1865c2d2874f9a3a5f8a1b4b5f5e5d6f7a8" (123456)
+      </div>
+      <div class="example-item text-danger">
+        <strong>Will Fail:</strong> Any hash not in our tiny demo table (most hashes)
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Lookup Results</h5>
+      
+      {% if result %}
+        <div class="d-flex justify-content-between mb-3">
+          <div><strong>Attempts:</strong> {{ result.attempts }}</div>
+          <div><strong>Time:</strong> {{ result.elapsed }}s</div>
+        </div>
+        
+        {% if result.found %}
+          <div class="alert alert-success">
+            <h6 class="alert-heading">Hash Cracked!</h6>
+            Plaintext found: <strong>{{ result.password }}</strong>
+          </div>
+          <script>confetti();</script>
+        {% else %}
+          <div class="alert alert-danger">
+            <h6 class="alert-heading">Not Found</h6>
+            This hash was not found in our demo rainbow table.
+          </div>
+        {% endif %}
+        
+        <div class="mt-4">
+          <h6>What This Means</h6>
+          <p class="small text-muted">
+            {% if result.found %}
+              Rainbow tables can quickly reverse common password hashes.
+              This demonstrates why salting is essential - it would make this lookup fail.
+            {% else %}
+              This hash wasn't in our limited demo table. In real attacks, larger tables
+              containing billions of hashes are used, but salting prevents these attacks.
+            {% endif %}
+          </p>
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <div class="text-muted mb-3">Submit a hash to check against our demo table</div>
+          <div class="text-info">Default hash values are provided for testing</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>When Rainbow Tables Work</h5>
+      <p class="small text-muted">Rainbow tables are effective when:</p>
+      
+      <div class="mt-3">
+        <div class="d-flex mb-2">
+          <span class="badge bg-success me-2">Success</span>
+          <span>Unsalted hashes are used</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-success me-2">Success</span>
+          <span>Passwords are common or predictable</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-success me-2">Success</span>
+          <span>The hash exists in the precomputed table</span>
+        </div>
+        <div class="d-flex">
+          <span class="badge bg-success me-2">Success</span>
+          <span>Limited character sets are used</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>When Rainbow Tables Fail</h5>
+      <p class="small text-muted">Rainbow tables are ineffective when:</p>
+      
+      <div class="mt-3">
+        <div class="d-flex mb-2">
+          <span class="badge bg-danger me-2">Failed</span>
+          <span>Salting is properly implemented</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-danger me-2">Failed</span>
+          <span>Passwords are long and complex</span>
+        </div>
+        <div class="d-flex mb-2">
+          <span class="badge bg-danger me-2">Failed</span>
+          <span>Modern hashing algorithms are used (bcrypt, etc.)</span>
+        </div>
+        <div class="d-flex">
+          <span class="badge bg-danger me-2">Failed</span>
+          <span>The hash isn't in the table</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How it works modal -->
+<div class="modal fade" id="howModalRainbow" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">How Rainbow Tables Work</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>Precompute hashes for millions of possible passwords</li>
+          <li>Store password-hash pairs in optimized tables</li>
+          <li>Lookup captured hashes to find matching passwords</li>
+          <li>Trade storage space for cracking speed</li>
+        </ol>
+        <div class="alert alert-info mt-3">
+          <strong>Protection:</strong> Salting completely defeats rainbow table attacks because
+          each password has a unique salt, making precomputation impractical.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Brute Force Attack</h2>
+    <p class="lead">Systematically try all possible combinations until the correct password is found.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-4 attack-card brute">
+      <h4 class="mb-4">Try Brute Force</h4>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Target Password</label>
+          <input name="password" class="form-control" value="abc" placeholder="e.g., abc">
+          <div class="form-text">Keep it short (max 3-4 chars) for demo purposes</div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Character Set</label>
+          <input name="charset" class="form-control" value="abc123" placeholder="e.g., abc123">
+          <div class="form-text">Characters to include in the search</div>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Maximum Length</label>
+          <input name="maxlen" class="form-control" value="3" type="number" min="1" max="5">
+          <div class="form-text">For safety, maximum length is limited to 5</div>
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1">Run Attack</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#howModal">
+            How It Works
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="example-box mt-4">
+      <div class="example-title">Example Passwords to Try</div>
+      <div class="example-item text-success">
+        <strong>Will Succeed:</strong> "a", "1", "ab", "abc" (with charset="abc123", maxlen=3)
+      </div>
+      <div class="example-item text-danger">
+        <strong>Will Fail:</strong> "abcd", "test", "password" (too long or not in charset)
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5 class="mb-3">Attack Results</h5>
+      
+      {% if result %}
+        <div class="d-flex justify-content-between mb-3">
+          <div><strong>Attempts:</strong> {{ result.attempts }}</div>
+          <div><strong>Time:</strong> {{ result.elapsed }}s</div>
+        </div>
+        
+        {% if result.found %}
+          <div class="alert alert-success">
+            <h6 class="alert-heading">Success!</h6>
+            Password found: <strong>{{ result.password }}</strong>
+          </div>
+          <script>confetti();</script>
+        {% else %}
+          <div class="alert alert-danger">
+            <h6 class="alert-heading">Not Found</h6>
+            The password was not found within the given constraints.
+          </div>
+        {% endif %}
+        
+        <div class="mt-4">
+          <h6>What This Means</h6>
+          <p class="small text-muted">
+            {% if result.found %}
+              Short passwords with limited character sets are vulnerable to brute force attacks.
+              Use longer passwords with diverse characters for better security.
+            {% else %}
+              Even with limited constraints, some passwords can't be found quickly.
+              This demonstrates why length and complexity matter.
+            {% endif %}
+          </p>
+        </div>
+      {% else %}
+        <div class="text-center py-5">
+          <div class="text-muted mb-3">Submit the form to run the simulation</div>
+          <div class="text-info">Default values are provided for quick testing</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- How it works modal -->
+<div class="modal fade" id="howModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">How Brute Force Attacks Work</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li>Define a character set and maximum password length</li>
+          <li>Generate all possible combinations systematically</li>
+          <li>Test each combination against the target password</li>
+          <li>The attack succeeds when a match is found</li>
+        </ol>
+        <div class="alert alert-info mt-3">
+          <strong>Real-world context:</strong> Modern systems implement rate limiting and lockouts to prevent brute force attacks.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
